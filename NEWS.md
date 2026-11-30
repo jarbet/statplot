@@ -6,6 +6,10 @@
 
 * `table1viz()` gains a `type` argument for per-variable continuous or categorical overrides. Unspecified variables keep automatic detection; explicit categorical overrides show both levels of binary variables.
 
+## Fixed
+
+* `table1viz()`: grouped tables (`name_groupvar` set) now show variable labels stored as plain `"label"` attributes, as ungrouped tables already did. Before, the step that drops rows with a missing group used base `[`, which removed these attributes from data-frame columns, so the raw variable names were shown. Tibbles and `haven_labelled` columns were not affected, and neither were grouped tables using `missing_group = "show"` when some group values were missing.
+
 ## Changed
 
 * `table1viz`: continuous variables now show median (MAD) and min; max by default, instead of mean (SD) and min; max. MAD is the median absolute deviation, `median(abs(x - median(x)))`, without the 1.4826 scaling factor that `stats::mad()` uses. A table note defines MAD whenever it is shown, and `"{MAD}"` can be used in your own `statistic` strings. To get mean (SD) back, pass `statistic = list(gtsummary::all_continuous() ~ c("{mean} ({sd})", "{min}; {max}"), gtsummary::all_categorical() ~ "{n} ({p}%)")`.

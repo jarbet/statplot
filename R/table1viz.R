@@ -441,7 +441,9 @@ table1viz <- function(
             group_colors <- c(group_colors, miss_col)
         } else {
             n_group_dropped <- sum(is_na_g)
-            d <- d[!is_na_g, , drop = FALSE]
+            # dplyr::slice(), not d[i, ]: base `[` drops plain "label"
+            # attributes from columns, which gtsummary uses as row labels
+            d <- dplyr::slice(d, which(!is_na_g))
             g <- droplevels(as.factor(g_raw[!is_na_g]))
         }
         d[[name_groupvar]] <- g
