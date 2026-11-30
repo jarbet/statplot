@@ -21,6 +21,17 @@
   overrides. Unspecified variables keep automatic detection; explicit
   categorical overrides show both levels of binary variables.
 
+### Fixed
+
+- [`table1viz()`](https://github.com/jarbet/statplot/reference/table1viz.md):
+  grouped tables (`name_groupvar` set) now show variable labels stored
+  as plain `"label"` attributes, as ungrouped tables already did.
+  Before, the step that drops rows with a missing group used base `[`,
+  which removed these attributes from data-frame columns, so the raw
+  variable names were shown. Tibbles and `haven_labelled` columns were
+  not affected, and neither were grouped tables using
+  `missing_group = "show"` when some group values were missing.
+
 ### Changed
 
 - `table1viz`: continuous variables now show median (MAD) and min; max
