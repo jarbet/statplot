@@ -819,3 +819,81 @@ test_that("the line under the column labels is darker; the Group spanner line st
     spanner <- regmatches(h, regexpr('<div class="gt_column_spanner"[^>]*>', h))
     expect_match(spanner, "border-bottom-color: #D3D3D3", fixed = TRUE)
 })
+
+# ---- variable labels ("label" attributes) ----
+
+make_labelled_df <- function() {
+    d <- data.frame(
+        group = factor(rep(c("Baseline", "Follow-Up"), each = 6)),
+        heart_rate = c(70, 72, 68, 69, 75, 71, 66, 70, 73, 68, 67, 74),
+        rpe = c(6, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16),
+        sex = rep(c("F", "M", "M"), 4),
+        ae = rep(c(0, 1, 0, 0), 3)
+    )
+    attr(d$heart_rate, "label") <- "Heart Rate"
+    attr(d$sex, "label") <- "Sex at birth"
+    attr(d$ae, "label") <- "Adverse Events During Test"
+    d # rpe has no label
+}
+expected_labels <- c(
+    heart_rate = "Heart Rate", rpe = "rpe",
+    sex = "Sex at birth", ae = "Adverse Events During Test"
+)
+variable_labels <- function(tab) {
+    body <- if (inherits(tab, "flextable")) tab$body$dataset else tab[["_data"]]
+    label_rows <- body$row_type == "label"
+    stats::setNames(body$label[label_rows], body$variable[label_rows])
+}
+
+test_that("'label' attributes are used as row labels, grouped or not", {
+    d <- make_labelled_df()
+    # ungrouped: the group variable is summarized too
+    expect_equal(
+        variable_labels(table1viz(d)),
+        c(group = "group", expected_labels)
+    )
+    for (ov in c(TRUE, FALSE)) {
+        tab <- table1viz(d, name_groupvar = "group", overall = ov)
+        expect_equal(variable_labels(tab), expected_labels)
+        # labels reach the rendered HTML
+        h <- as.character(gt::as_raw_html(tab, inline_css = FALSE))
+        expect_match(h, "Heart Rate", fixed = TRUE)
+        expect_match(h, "Adverse Events During Test", fixed = TRUE)
+        expect_no_match(h, ">heart_rate<", fixed = TRUE)
+    }
+    # same for the "columns" layout and with excluded missing-group rows
+    expect_equal(
+        variable_labels(table1viz(d, "group", plot_layout = "columns")),
+        expected_labels
+    )
+    d_na <- d
+    d_na$group[1] <- NA
+    expect_equal(variable_labels(table1viz(d_na, "group")), expected_labels)
+    expect_equal(
+        variable_labels(table1viz(d_na, "group", missing_group = "show")),
+        expected_labels
+    )
+})
+
+test_that("'label' attributes are used in flextable output", {
+    skip_if_not_installed("flextable")
+    skip_if_not_installed("xml2")
+    d <- make_labelled_df()
+    # the flextable keeps only the displayed label column
+    for (args in list(list(), list(name_groupvar = "group", overall = FALSE))) {
+        ft <- do.call(table1viz, c(list(d, output = "flextable"), args))
+        labs <- ft$body$dataset$label
+        expect_true(all(expected_labels %in% labs))
+        expect_false(any(c("heart_rate", "sex", "ae") %in% labs))
+    }
+})
+
+test_that("grouped and ungrouped tables give the same labels as tbl_summary()", {
+    d <- make_labelled_df()
+    gts <- gtsummary::tbl_summary(d, by = group)$table_body
+    gts <- gts[gts$row_type == "label", ]
+    expect_equal(
+        variable_labels(table1viz(d, "group")),
+        stats::setNames(gts$label, gts$variable)
+    )
+})
