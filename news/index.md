@@ -23,6 +23,25 @@
 
 ### Fixed
 
+- [`quarto_html_tabset_list()`](https://github.com/jarbet/statplot/reference/quarto_html_tabset_list.md)
+  can now make Quarto tabsets reliably. Quarto only creates tabs from
+  headings inside a `::: {.panel-tabset}` fenced div. The R Markdown
+  style heading attribute (`## Title {.panel-tabset}`) creates no tabs
+  in Quarto (checked with Quarto 1.9), and the function always wrote
+  `##` headings, which can’t sit below a `##` section. New arguments:
+  `heading_level` (1-6, default 2) sets the level of the tab headings;
+  `tabset_div = TRUE` wraps the tabs in a `::: {.panel-tabset}` div;
+  `tabset_title` also writes a heading of level `heading_level - 1`
+  above the tabset
+  (e.g. `quarto_html_tabset_list(plots, heading_level = 3, tabset_title = "Distributions")`).
+  Existing calls write the same Markdown as before, so they still work
+  inside a `::: {.panel-tabset}` div written in the document. Arguments
+  are now validated: unnamed lists without `title`, missing, empty or
+  multi-line titles, and `title` of the wrong length give clear errors.
+  Empty or all-`NULL` lists write nothing. A warning is given when the
+  function is knitted in a chunk without `results: asis`, since no tabs
+  can be made there.
+
 - [`table1viz()`](https://github.com/jarbet/statplot/reference/table1viz.md):
   grouped tables (`name_groupvar` set) now show variable labels stored
   as plain `"label"` attributes, as ungrouped tables already did.
