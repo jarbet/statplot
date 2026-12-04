@@ -199,3 +199,135 @@ test_that("ggplot lists render as Quarto HTML tabsets", {
     )
     expect_length(after, 0)
 })
+
+test_that("nested lists render as nested Quarto HTML tabsets", {
+    skip_on_cran()
+    quarto <- Sys.getenv("QUARTO_PATH", Sys.which("quarto"))
+    skip_if(!nzchar(quarto), "Quarto is not installed")
+    skip_if_not_installed("rmarkdown")
+    skip_if_not_installed("xml2")
+    skip_if_not_installed("ggplot2")
+
+    dir <- withr::local_tempdir()
+    doc <- render_qmd(
+        c(
+            "## Nested",
+            "",
+            "```{r}",
+            "#| label: nested-plots",
+            "#| results: asis",
+            "plots <- list(",
+            "    'Part 1' = list(Linear = p1, Log = p1 + scale_y_log10()),",
+            "    'Part 2' = list(Linear = p2, Log = p2 + scale_y_log10()),",
+            "    'Single' = p1",
+            ")",
+            "quarto_html_tabset_list(",
+            "    list_obj = plots,",
+            "    heading_level = 3,",
+            "    tabset_div = TRUE",
+            ")",
+            "```",
+            "",
+            "## After",
+            "",
+            "Text after the tabsets."
+        ),
+        dir
+    )
+
+    sets <- tabsets(doc)
+    expect_identical(
+        lapply(sets, `[[`, "labels"),
+        list(
+            c("Part 1", "Part 2", "Single"),
+            c("Linear", "Log"),
+            c("Linear", "Log")
+        )
+    )
+    outer <- sets[[1]]
+
+    # The outer panes hold no plots directly, except the "Single" tab
+    expect_identical(lengths(outer$imgs), c(0L, 0L, 1L))
+
+    # Each inner tabset sits in its own outer pane, and each inner tab pane
+    # holds exactly one plot whose image file exists
+    expect_identical(
+        vapply(sets[2:3], `[[`, character(1), "parent_pane"),
+        outer$pane_paths[1:2]
+    )
+    for (s in sets[2:3]) {
+        expect_identical(lengths(s$imgs), c(1L, 1L))
+        expect_true(all(file.exists(file.path(dir, unlist(s$imgs)))))
+    }
+    expect_length(unique(unlist(lapply(sets, `[[`, "imgs"))), 5)
+
+    after <- xml2::xml_find_all(
+        doc,
+        "//h2[normalize-space() = 'After']/ancestor::div[contains(@class, 'panel-tabset')]"
+    )
+    expect_length(after, 0)
+})
+
+test_that("tab_panel() text renders as Markdown inside its tab", {
+    skip_on_cran()
+    quarto <- Sys.getenv("QUARTO_PATH", Sys.which("quarto"))
+    skip_if(!nzchar(quarto), "Quarto is not installed")
+    skip_if_not_installed("rmarkdown")
+    skip_if_not_installed("xml2")
+    skip_if_not_installed("ggplot2")
+
+    dir <- withr::local_tempdir()
+    doc <- render_qmd(
+        c(
+            "```{r}",
+            "#| results: asis",
+            "quarto_html_tabset_list(",
+            "    list_obj = list(",
+            "        Linear = tab_panel('- point one', '- point two', p1),",
+            "        Log = tab_panel(",
+            "            '**Note:** log scale.',",
+            "            list(A = p2, B = p2 + scale_y_log10())",
+            "        )",
+            "    ),",
+            "    heading_level = 3,",
+            "    tabset_div = TRUE",
+            ")",
+            "```"
+        ),
+        dir
+    )
+
+    sets <- tabsets(doc)
+    expect_identical(
+        lapply(sets, `[[`, "labels"),
+        list(c("Linear", "Log"), c("A", "B"))
+    )
+    pane_of <- function(label) {
+        link <- xml2::xml_find_first(
+            doc,
+            sprintf("//a[contains(@class, 'nav-link') and normalize-space() = '%s']", label)
+        )
+        target <- sub("^#", "", xml2::xml_attr(link, "data-bs-target"))
+        xml2::xml_find_first(doc, sprintf("//div[@id = '%s']", target))
+    }
+
+    # Linear tab: a real bullet list, followed by the plot
+    linear <- pane_of("Linear")
+    expect_identical(
+        trimws(xml2::xml_text(xml2::xml_find_all(linear, ".//ul/li"))),
+        c("point one", "point two")
+    )
+    # One tight list: a single <ul>, with no paragraphs inside the items
+    expect_length(xml2::xml_find_all(linear, ".//ul"), 1)
+    expect_length(xml2::xml_find_all(linear, ".//ul/li/p"), 0)
+    expect_identical(lengths(sets[[1]]$imgs), c(1L, 0L))
+
+    # Log tab: bold text above the inner tabset, which holds the plots
+    log <- pane_of("Log")
+    expect_identical(
+        xml2::xml_text(xml2::xml_find_first(log, ".//p/strong")),
+        "Note:"
+    )
+    expect_identical(sets[[2]]$parent_pane, sets[[1]]$pane_paths[2])
+    expect_identical(lengths(sets[[2]]$imgs), c(1L, 1L))
+})

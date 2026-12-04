@@ -14,7 +14,11 @@ quarto_html_tabset_list(
 }
 \arguments{
 \item{list_obj}{A list of printable R objects (e.g. ggplot objects). Must be
-named unless \code{title} is given.}
+named unless \code{title} is given. Elements that are plain lists (class
+exactly \code{"list"}) become nested tabsets; they must be named, and may
+themselves contain plain lists for deeper nesting.
+Elements made with \code{\link[=tab_panel]{tab_panel()}} combine Markdown text and objects in
+one tab.}
 
 \item{title}{Optional character vector of tab titles, one per element of
 \code{list_obj} (including \code{NULL} elements). If \code{NULL}, \code{names(list_obj)} are
@@ -28,7 +32,8 @@ is given.}
 \code{heading_level - 1} with this text is written above the tabset, and the
 tabs are wrapped in a \verb{::: \{.panel-tabset\}} div.}
 
-\item{tabset_div}{Logical: wrap the tabs in a \verb{::: \{.panel-tabset\}} fenced
+\item{tabset_div}{Logical: wrap the top-level tabs in a
+\verb{::: \{.panel-tabset\}} fenced
 div? Defaults to \code{TRUE} when \code{tabset_title} is given and \code{FALSE}
 otherwise. Set to \code{FALSE} only when the chunk is already inside a
 \verb{::: \{.panel-tabset\}} div written in the document.}
@@ -40,7 +45,8 @@ writing Markdown and printing each element.
 \description{
 Print each element of a list under its own Markdown heading so that each
 element becomes a tab in a Quarto HTML tabset. Typical use is printing a
-named list of ggplot objects so each plot gets its own tab.
+named list of ggplot objects so each plot gets its own tab. Elements that
+are themselves plain lists become nested tabsets (tabs within a tab).
 }
 \details{
 The function writes raw Markdown, so it must be called from a code chunk
@@ -48,10 +54,21 @@ with \verb{#| results: asis}. Without it, the headings are printed as code
 output and no tabs are created (a warning is given when this is detected
 during knitting).
 
+Do not give the chunk a label starting with \verb{fig-} (e.g.
+\verb{#| label: fig-plots}): Quarto then treats the chunk's output as one
+cross-referenced figure, moves all plots below the tabset and leaves every
+tab empty. Use a label without the \verb{fig-} prefix (a warning is given when
+this is detected during knitting).
+
 Quarto only creates tabs from headings inside a fenced div
 (\verb{::: \{.panel-tabset\}}); the R Markdown style heading attribute
-(\verb{## Title \{.panel-tabset\}}) does \strong{not} create tabs in Quarto. There are
-two ways to get a working tabset:
+(\verb{## Title \{.panel-tabset\}}) does \strong{not} create tabs in Quarto (checked
+with Quarto 1.9). Quarto just copies the \code{panel-tabset} class onto that
+heading and its section, so the HTML mentions \code{panel-tabset} without having
+tabs. Combining the heading attribute with \code{tabset_div = TRUE} gives a
+single working tabset (from the div), so the attribute is harmless but
+does nothing and can be dropped. There are two ways to get a working
+tabset:
 \itemize{
 \item Let the function write the container: set \code{tabset_div = TRUE}, or give a
 \code{tabset_title} (which also writes a heading of level \code{heading_level - 1}
@@ -67,7 +84,27 @@ inside another tabset (nested tabsets). \code{heading_level} only changes how th
 tab headings appear in the document outline (e.g. a table of contents); use
 a level deeper than the surrounding section (e.g. 3 under a \verb{##} section).
 
-Elements that are \code{NULL} are skipped. In non-HTML formats (e.g. PDF, Word)
+\strong{Nested tabsets.} An element that is a plain list (class exactly
+\code{"list"}) becomes a nested tabset: its tab heading is written at
+\code{heading_level}, followed by an inner \verb{::: \{.panel-tabset\}} div whose tabs
+are the element's own elements, with headings at \code{heading_level + 1} (and
+so on for deeper nesting). Inner tabsets are always wrapped in their own
+div, whatever \code{tabset_div} is. Lists can mix nested lists and plots. Any
+other object, including ggplot objects, data frames, gt and flextable
+tables and htmlwidgets (which are built on lists but have their own
+class), is printed in its tab. \code{title} only applies to the top level;
+nested lists must be named, and their names are used as tab titles. The
+deepest tab headings must be at level 6 or less.
+
+\strong{Text in tabs.} To show Markdown text (e.g. a bullet list) in a tab,
+together with a plot or on its own, wrap the tab's content in
+\code{\link[=tab_panel]{tab_panel()}}: e.g. \code{list(A = tab_panel("- point 1\\n- point 2", p1))}.
+Its items are shown in order: text is written as Markdown and other objects
+are printed. A plain string that is not inside \code{tab_panel()} is printed
+like any other object (e.g. \verb{[1] "text"}).
+
+Elements that are \code{NULL} are skipped at every level, and a nested list
+whose elements are all \code{NULL} gives no tab. In non-HTML formats (e.g. PDF, Word)
 Quarto does not draw tabs; each element is shown in turn under its heading.
 }
 \examples{
@@ -89,4 +126,65 @@ quarto_html_tabset_list(
   heading_level = 3,
   tabset_title = "Plots"
 )
+
+# Nested lists give nested tabsets: an outer tab per part, each holding
+# inner "Linear" and "Log" tabs.
+\dontrun{
+nested_plots <- list(
+  "Part 1" = list(Linear = plots$One, Log = plots$One + scale_y_log10()),
+  "Part 2" = list(Linear = plots$Two, Log = plots$Two + scale_y_log10())
+)
+quarto_html_tabset_list(nested_plots, heading_level = 3, tabset_div = TRUE)
+}
+
+# Markdown written for a nested list (plots replaced by text):
+quarto_html_tabset_list(
+  list(
+    "Part 1" = list(Linear = "plot 1", Log = "plot 1 (log)"),
+    "Part 2" = list(Linear = "plot 2", Log = "plot 2 (log)")
+  ),
+  heading_level = 3,
+  tabset_div = TRUE
+)
+
+# Add a bullet point list to a tab with tab_panel(). tab_panel() bundles
+# several items into one tab and shows them in the order given.
+\dontrun{
+quarto_html_tabset_list(
+  list(
+    # Tab "One": a bullet list, then the plot below it
+    One = tab_panel(
+      # Text items are written as Markdown, so "- " starts a bullet.
+      # Consecutive text items are joined line by line, so these two
+      # strings form one bullet list with two points.
+      "- Fuel economy (mpg) vs weight",
+      "- Heavier cars use more fuel",
+      # Anything that isn't text (here a ggplot) is printed, so the plot
+      # appears below the bullets. Put it first to show the plot above.
+      plots$One
+    ),
+    # Tab "Two": just the plot, with no text (no tab_panel() needed)
+    Two = plots$Two
+  ),
+  heading_level = 3,
+  tabset_div = TRUE
+)
+}
+
+# Markdown written for a tab with a bullet point list (a printed summary
+# stands in for the plot):
+quarto_html_tabset_list(
+  list(
+    MPG = tab_panel(
+      "- Miles per gallon",
+      "- 32 cars",
+      summary(mtcars$mpg)
+    )
+  ),
+  heading_level = 3,
+  tabset_div = TRUE
+)
+}
+\seealso{
+\code{\link[=tab_panel]{tab_panel()}} to add Markdown text to a tab.
 }
