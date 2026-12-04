@@ -13,3 +13,4 @@
 ^inst/quarto$
 ^\.claude$
 ^CLAUDE\.md$
+^Rplots\.pdf$
