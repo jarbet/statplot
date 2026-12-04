@@ -85,78 +85,46 @@
 #' @return The input list, returned invisibly. Called for its side effect of
 #'   writing Markdown and printing each element.
 #' @examples
+#' # Use these in a Quarto chunk with `#| results: asis`. Run in the R
+#' # console, they print the Markdown and draw the plots.
 #' library(ggplot2)
-#' plots <- list(
-#'   One = ggplot(mtcars, aes(mpg, wt)) + geom_point(),
-#'   Two = ggplot(mtcars, aes(hp, qsec)) + geom_point()
-#' )
+#' p_wt <- ggplot(mtcars, aes(mpg, wt)) + geom_point()
+#' p_hp <- ggplot(mtcars, aes(mpg, hp)) + geom_point()
 #'
-#' # In a Quarto chunk with `#| results: asis`, this makes a "Plots" heading
-#' # (level 2) followed by a tabset with one tab (level 3) per plot:
-#' \dontrun{
-#' quarto_html_tabset_list(plots, heading_level = 3, tabset_title = "Plots")
-#' }
-#'
-#' # Markdown written (plots replaced by text here):
+#' # One tab per plot, under a "Plots" heading (level 2 heading, level 3 tabs)
 #' quarto_html_tabset_list(
-#'   list(One = "plot 1", Two = "plot 2"),
+#'   list(Weight = p_wt, Horsepower = p_hp),
 #'   heading_level = 3,
 #'   tabset_title = "Plots"
 #' )
 #'
-#' # Nested lists give nested tabsets: an outer tab per part, each holding
-#' # inner "Linear" and "Log" tabs.
-#' \dontrun{
-#' nested_plots <- list(
-#'   "Part 1" = list(Linear = plots$One, Log = plots$One + scale_y_log10()),
-#'   "Part 2" = list(Linear = plots$Two, Log = plots$Two + scale_y_log10())
-#' )
-#' quarto_html_tabset_list(nested_plots, heading_level = 3, tabset_div = TRUE)
-#' }
-#'
-#' # Markdown written for a nested list (plots replaced by text):
+#' # Nested lists give nested tabsets: outer tabs "Weight" and "Horsepower",
+#' # each with inner "Linear" and "Log" tabs
 #' quarto_html_tabset_list(
 #'   list(
-#'     "Part 1" = list(Linear = "plot 1", Log = "plot 1 (log)"),
-#'     "Part 2" = list(Linear = "plot 2", Log = "plot 2 (log)")
+#'     Weight = list(Linear = p_wt, Log = p_wt + scale_y_log10()),
+#'     Horsepower = list(Linear = p_hp, Log = p_hp + scale_y_log10())
 #'   ),
 #'   heading_level = 3,
 #'   tabset_div = TRUE
 #' )
 #'
-#' # Add a bullet point list to a tab with tab_panel(). tab_panel() bundles
-#' # several items into one tab and shows them in the order given.
-#' \dontrun{
+#' # Add a bullet point list to a tab with tab_panel(), which shows several
+#' # items in one tab, in the order given
 #' quarto_html_tabset_list(
 #'   list(
-#'     # Tab "One": a bullet list, then the plot below it
-#'     One = tab_panel(
-#'       # Text items are written as Markdown, so "- " starts a bullet.
-#'       # Consecutive text items are joined line by line, so these two
-#'       # strings form one bullet list with two points.
-#'       "- Fuel economy (mpg) vs weight",
+#'     # Tab "Weight": a bullet list, then the plot below it
+#'     Weight = tab_panel(
+#'       # Text is written as Markdown, so "- " starts a bullet; consecutive
+#'       # strings form one bullet list
 #'       "- Heavier cars use more fuel",
+#'       "- One point per car (n = 32)",
 #'       # Anything that isn't text (here a ggplot) is printed, so the plot
 #'       # appears below the bullets. Put it first to show the plot above.
-#'       plots$One
+#'       p_wt
 #'     ),
-#'     # Tab "Two": just the plot, with no text (no tab_panel() needed)
-#'     Two = plots$Two
-#'   ),
-#'   heading_level = 3,
-#'   tabset_div = TRUE
-#' )
-#' }
-#'
-#' # Markdown written for a tab with a bullet point list (a printed summary
-#' # stands in for the plot):
-#' quarto_html_tabset_list(
-#'   list(
-#'     MPG = tab_panel(
-#'       "- Miles per gallon",
-#'       "- 32 cars",
-#'       summary(mtcars$mpg)
-#'     )
+#'     # Tab "Horsepower": just the plot (no tab_panel() needed)
+#'     Horsepower = p_hp
 #'   ),
 #'   heading_level = 3,
 #'   tabset_div = TRUE
