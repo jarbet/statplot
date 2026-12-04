@@ -2,6 +2,9 @@
 
 ## All functions
 
+- [`check_normality()`](https://github.com/jarbet/statplot/reference/check_normality.md)
+  : Screen numeric variables for non-normality with Kim's (2013)
+  skewness and kurtosis rules
 - [`combine_pvalues()`](https://github.com/jarbet/statplot/reference/combine_pvalues.md)
   : Combine p-values
 - [`comma()`](https://github.com/jarbet/statplot/reference/comma.md) :
@@ -41,6 +44,10 @@
   (tile fill)
 - [`plot_heatmap()`](https://github.com/jarbet/statplot/reference/plot_heatmap.md)
   : Plot a heatmap from tidy data
+- [`plot_normality()`](https://github.com/jarbet/statplot/reference/plot_normality.md)
+  : Plot the distribution of variables on the raw and log scales
+- [`plot_normality_summary()`](https://github.com/jarbet/statplot/reference/plot_normality_summary.md)
+  : Overview of Kim (2013) normality screening across many variables
 - [`plot_numeric_by_2groups()`](https://github.com/jarbet/statplot/reference/plot_numeric_by_2groups.md)
   : Compare a numeric variable between two groups with violins/boxplots
   and Wilcoxon test
@@ -58,6 +65,8 @@
   : Kaplan–Meier plot from a Surv object
 - [`plot_upset()`](https://github.com/jarbet/statplot/reference/plot_upset.md)
   : Build an upset plot from a named list of sets
+- [`print(`*`<statplot_normality>`*`)`](https://github.com/jarbet/statplot/reference/print.statplot_normality.md)
+  : Print a normality screening summary
 - [`quarto_html_tabset_list()`](https://github.com/jarbet/statplot/reference/quarto_html_tabset_list.md)
   : Render a named list as a Quarto tabset
 - [`quarto_note()`](https://github.com/jarbet/statplot/reference/quarto_note.md)
