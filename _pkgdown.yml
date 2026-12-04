@@ -1,4 +1,5 @@
 url: https://github.com/jarbet/statplot
 template:
   bootstrap: 5
+  math-rendering: mathjax
 

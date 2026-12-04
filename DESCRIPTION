@@ -13,6 +13,7 @@ Suggests:
     cluster,
     clusterProfiler,
     DOSE,
+    e1071,
     effectsize,
     enrichplot,
     flextable,

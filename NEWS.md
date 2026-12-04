@@ -1,3 +1,17 @@
+# statplot (development version)
+
+## Added
+
+* New `check_normality()`, `plot_normality()` and `plot_normality_summary()` screen numeric variables for non-normality with the skewness and kurtosis rules of Kim (2013, *Restor Dent Endod*, doi:10.5395/rde.2013.38.1.52), on both the raw scale and a log scale (`log(x + pseudocount, base = log_base)`, default base 2).
+  * `check_normality()` computes skewness and excess kurtosis (the SPSS estimators that Kim uses), their standard errors and z-scores, and applies Kim's rules for the sample size: |z| > 1.96 for n < 50, |z| > 3.29 for 50 <= n <= 300, and |skewness| > 2 or |excess kurtosis| > 4 for n > 300. Kim leaves n = 50 and n = 300 undefined; both are put in the middle group here.
+  * It returns a long results table (one row per variable and scale), a raw-vs-log comparison table, and a print method that summarizes the counts.
+  * Variables are labelled "Within Kim thresholds", "Exceeds Kim thresholds" or "Not evaluable" (n < 4, constant, all missing or infinite values), never "normal".
+  * Variables with negative values are not log-transformed unless you set `negative_action = "shift"`, and the shift is reported. The default `pseudocount = "half_min"` adds half of each variable's smallest positive value, so log-scale skewness, excess kurtosis and screening results are unchanged by unit conversions (e.g. mg/L to ug/L) (useful when screening variables on very different scales). `pseudocount = 1` gives the usual `log2(x + 1)` for counts, and `pseudocount = 0` a plain log.
+  * `plot_normality()` returns a named list with one plot per variable (histogram and normal Q-Q plot on both scales, with the statistics), ready for `quarto_html_tabset_list()`.
+  * `plot_normality_summary()` compares all variables at once and returns a list of plots: a bar chart of how many variables are within the thresholds on both scales, only one scale, or neither (`change_bar`); violin plots with boxplots of skewness and excess kurtosis on both scales, with Kim's thresholds as dashed lines (`boxplots`); and a 2 x 2 grid of the variables whose skewness or kurtosis changed most, toward 0 or away from it, after the log transformation (`top_variables`), to look at with `plot_normality()`.
+  * The results include `skewness_cutoff` and `kurtosis_cutoff`: Kim's rules expressed on the skewness and excess kurtosis scale (for n <= 300, the z threshold times the standard error), used for the threshold lines in the plots.
+  * e1071 is added to Suggests (used only in tests to check the estimators).
+
 # statplot 0.10.0 - 2026-12-04
 
 ## Added

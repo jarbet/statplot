@@ -9,7 +9,7 @@ NULL
 # undefined global variables.
 utils::globalVariables(c(
     ".bar_top", ".est", ".group", ".lbl", ".x", ".y_gap", ".y_max",
-    ".y_min", ".y_range", "bar_label", "count", "est_label",
+    ".y_min", ".y_range", "bar_label", "count", "density", "est_label",
     "events_label", "fill_val", "group_text_color", "label", "lbl",
     "level_bold", "level_label", "membership_key", "n", "n_label", "name",
     "node_fill", "p_combined", "p_label", "p_sig", "pct", "pval", "size",
