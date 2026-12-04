@@ -92,6 +92,8 @@ pak::pak("jarbet/statplot")
   : Run Gene Set Enrichment Analysis (GSEA)
 - [`subgroup_forest_size()`](https://github.com/jarbet/statplot/reference/subgroup_forest_size.md)
   : Figure size for a table-style subgroup forest plot
+- [`tab_panel()`](https://github.com/jarbet/statplot/reference/tab_panel.md)
+  : Combine Markdown text and objects in one Quarto tab
 - [`table1viz()`](https://github.com/jarbet/statplot/reference/table1viz.md)
   : Visual "Table 1": summary table with inline distribution graphics
 - [`table_basic()`](https://github.com/jarbet/statplot/reference/table_basic.md)

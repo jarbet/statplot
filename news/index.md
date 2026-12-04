@@ -1,6 +1,6 @@
 # Changelog
 
-## statplot (development version)
+## statplot 0.10.0 - 2026-12-04
 
 ### Added
 
@@ -20,6 +20,36 @@
   gains a `type` argument for per-variable continuous or categorical
   overrides. Unspecified variables keep automatic detection; explicit
   categorical overrides show both levels of binary variables.
+
+- New
+  [`tab_panel()`](https://github.com/jarbet/statplot/reference/tab_panel.md)
+  puts Markdown text (e.g. a bullet list or a note) in a tab made by
+  [`quarto_html_tabset_list()`](https://github.com/jarbet/statplot/reference/quarto_html_tabset_list.md),
+  alone or together with plots, tables or a nested tabset:
+  e.g. `list(Linear = tab_panel("- Linear scale\n- n = 32", p1))`. Items
+  are shown in order; text is written as Markdown and other objects are
+  printed.
+
+- [`quarto_html_tabset_list()`](https://github.com/jarbet/statplot/reference/quarto_html_tabset_list.md)
+  supports nested lists, so one call can make nested tabsets (tabs
+  within a tab). An element that is a plain list (class exactly
+  `"list"`) becomes an inner tabset in its own `::: {.panel-tabset}`
+  div, with tab headings one level deeper;
+  e.g. `list("Part 1" = list(Linear = p1, Log = p1_log), "Part 2" = list(Linear = p2, Log = p2_log))`
+  gives outer tabs “Part 1” and “Part 2”, each with “Linear” and “Log”
+  tabs. Lists can mix plots and nested lists and nest more than two
+  levels deep. ggplot objects, data frames, gt and flextable tables and
+  htmlwidgets are printed as before. Nested lists must be named (`title`
+  only applies to the top level), `NULL` elements are skipped at every
+  level, and nesting that would need a heading level above 6 is an
+  error. Unlike before, a plain list element is now shown as tabs
+  instead of being printed.
+
+- [`quarto_html_tabset_list()`](https://github.com/jarbet/statplot/reference/quarto_html_tabset_list.md)
+  now warns when it is knitted in a chunk whose label starts with
+  `fig-`. Quarto treats such a chunk as one cross-referenced figure,
+  moves all plots below the tabset and leaves every tab empty; renaming
+  the label without the `fig-` prefix fixes it.
 
 ### Fixed
 
