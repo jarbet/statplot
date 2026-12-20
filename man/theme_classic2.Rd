@@ -37,4 +37,7 @@ ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point() +
   labs(tag = "A") +
   theme_classic2()
+
+# To set theme for all plots
+# theme_set(statplot::theme_classic2(markdown = TRUE))
 }
