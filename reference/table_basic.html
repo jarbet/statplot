@@ -7,7 +7,7 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Create a basic table using tinytable — table_basic"><meta name="description" content="Wrapper around tinytable functions to create a simple, clean table with
 a bold header row and optional column-level rounding control."><meta property="og:description" content="Wrapper around tinytable functions to create a simple, clean table with
-a bold header row and optional column-level rounding control."></head><body>
+a bold header row and optional column-level rounding control."><!-- dependencies from examples --></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -107,43 +107,58 @@ Passed to <code>tinytable::tt(colnames = ...)</code>.</p></dd>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Round specific columns by name</span></span></span>
 <span class="r-in"><span><span class="fu">table_basic</span><span class="op">(</span><span class="va">df</span>, digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fl">1</span>, salary <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | **name** | **age** | **salary** |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +==========+=========+============+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | Alice    | 25.5    | 50,000     |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | Bob      | 30.2    | 60,000     |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> |          | 35.8    |            |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+ </span>
-<span class="r-in"><span></span></span>
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_3fgmycdw7r3d94ornvkp");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css"><style>
+    #tinytable_3fgmycdw7r3d94ornvkp td.tinytable_css_1, #tinytable_3fgmycdw7r3d94ornvkp th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_3fgmycdw7r3d94ornvkp td.tinytable_css_2, #tinytable_3fgmycdw7r3d94ornvkp th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold }
+    </style><div class="container">
+      <table class="table tinytable" id="tinytable_3fgmycdw7r3d94ornvkp" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true"><thead><tr><th scope="col" data-row="0" data-col="1" class="tinytable_css_2">name</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">age</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">salary</th>
+              </tr></thead><tbody><tr><td data-row="1" data-col="1">Alice</td><td data-row="1" data-col="2">25.5</td><td data-row="1" data-col="3">50,000</td></tr><tr><td data-row="2" data-col="1">Bob</td><td data-row="2" data-col="2">30.2</td><td data-row="2" data-col="3">60,000</td></tr><tr><td data-row="3" data-col="1" class="tinytable_css_1"></td><td data-row="3" data-col="2" class="tinytable_css_1">35.8</td><td data-row="3" data-col="3" class="tinytable_css_1"></td></tr></tbody></table></div>
+<!-- hack to avoid NA insertion in last line --><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Round by column position (ignores non-numeric columns)</span></span></span>
 <span class="r-in"><span><span class="fu">table_basic</span><span class="op">(</span><span class="va">df</span>, digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | **name** | **age** | **salary** |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +==========+=========+============+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | Alice    | 25.5    | 50,000.12  |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | Bob      | 30.2    | 60,000.46  |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> |          | 35.8    |            |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+ </span>
-<span class="r-in"><span></span></span>
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_3mi2z8gke1ob1j8eff5h");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css"><style>
+    #tinytable_3mi2z8gke1ob1j8eff5h td.tinytable_css_1, #tinytable_3mi2z8gke1ob1j8eff5h th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_3mi2z8gke1ob1j8eff5h td.tinytable_css_2, #tinytable_3mi2z8gke1ob1j8eff5h th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold }
+    </style><div class="container">
+      <table class="table tinytable" id="tinytable_3mi2z8gke1ob1j8eff5h" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true"><thead><tr><th scope="col" data-row="0" data-col="1" class="tinytable_css_2">name</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">age</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">salary</th>
+              </tr></thead><tbody><tr><td data-row="1" data-col="1">Alice</td><td data-row="1" data-col="2">25.5</td><td data-row="1" data-col="3">50,000.12</td></tr><tr><td data-row="2" data-col="1">Bob</td><td data-row="2" data-col="2">30.2</td><td data-row="2" data-col="3">60,000.46</td></tr><tr><td data-row="3" data-col="1" class="tinytable_css_1"></td><td data-row="3" data-col="2" class="tinytable_css_1">35.8</td><td data-row="3" data-col="3" class="tinytable_css_1"></td></tr></tbody></table></div>
+<!-- hack to avoid NA insertion in last line --><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Disable comma formatting for large numbers</span></span></span>
 <span class="r-in"><span><span class="fu">table_basic</span><span class="op">(</span><span class="va">df</span>, digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fl">1</span>, salary <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>, commas_large_numbers <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | **name** | **age** | **salary** |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +==========+=========+============+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | Alice    | 25.5    | 50000      |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> | Bob      | 30.2    | 60000      |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> |          | 35.8    |            |</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> +----------+---------+------------+ </span>
-<span class="r-in"><span></span></span>
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_r5jbfzu3sm48tudxi6pe");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css"><style>
+    #tinytable_r5jbfzu3sm48tudxi6pe td.tinytable_css_1, #tinytable_r5jbfzu3sm48tudxi6pe th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_r5jbfzu3sm48tudxi6pe td.tinytable_css_2, #tinytable_r5jbfzu3sm48tudxi6pe th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold }
+    </style><div class="container">
+      <table class="table tinytable" id="tinytable_r5jbfzu3sm48tudxi6pe" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true"><thead><tr><th scope="col" data-row="0" data-col="1" class="tinytable_css_2">name</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">age</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">salary</th>
+              </tr></thead><tbody><tr><td data-row="1" data-col="1">Alice</td><td data-row="1" data-col="2">25.5</td><td data-row="1" data-col="3">50000</td></tr><tr><td data-row="2" data-col="1">Bob</td><td data-row="2" data-col="2">30.2</td><td data-row="2" data-col="3">60000</td></tr><tr><td data-row="3" data-col="1" class="tinytable_css_1"></td><td data-row="3" data-col="2" class="tinytable_css_1">35.8</td><td data-row="3" data-col="3" class="tinytable_css_1"></td></tr></tbody></table></div>
+<!-- hack to avoid NA insertion in last line --><span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -66,40 +66,20 @@ df <- data.frame(
 
 # Round specific columns by name
 table_basic(df, digits = list(age = 1, salary = 0))
-#> 
-#> +----------+---------+------------+
-#> | **name** | **age** | **salary** |
-#> +==========+=========+============+
-#> | Alice    | 25.5    | 50,000     |
-#> +----------+---------+------------+
-#> | Bob      | 30.2    | 60,000     |
-#> +----------+---------+------------+
-#> |          | 35.8    |            |
-#> +----------+---------+------------+ 
 
-# Round by column position (ignores non-numeric columns)
-table_basic(df, digits = c(0, 1, 2))
-#> 
-#> +----------+---------+------------+
-#> | **name** | **age** | **salary** |
-#> +==========+=========+============+
-#> | Alice    | 25.5    | 50,000.12  |
-#> +----------+---------+------------+
-#> | Bob      | 30.2    | 60,000.46  |
-#> +----------+---------+------------+
-#> |          | 35.8    |            |
-#> +----------+---------+------------+ 
+    
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_3fgmycdw7r3d94ornvkp");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    
 
-# Disable comma formatting for large numbers
-table_basic(df, digits = list(age = 1, salary = 0), commas_large_numbers = FALSE)
-#> 
-#> +----------+---------+------------+
-#> | **name** | **age** | **salary** |
-#> +==========+=========+============+
-#> | Alice    | 25.5    | 50000      |
-#> +----------+---------+------------+
-#> | Bob      | 30.2    | 60000      |
-#> +----------+---------+------------+
-#> |          | 35.8    |            |
-#> +----------+---------+------------+ 
+    #tinytable_3fgmycdw7r3d94ornvkp td.tinytable_css_1, #tinytable_3fgmycdw7r3d94ornvkp th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_3fgmycdw7r3d94ornvkp td.tinytable_css_2, #tinytable_3fgmycdw7r3d94ornvkp th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold }
+    
+
+      
+
+name
 ```

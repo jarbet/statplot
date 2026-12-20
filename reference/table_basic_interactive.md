@@ -34,8 +34,7 @@ table_basic_interactive(
 - use_column_labels:
 
   logical(1). If TRUE (default), use the `label` attribute of columns as
-  headers where available (e.g. set with
-  [`labelled::var_label()`](https://larmarange.github.io/labelled/reference/var_label.html)),
+  headers where available (e.g. set with `labelled::var_label()`),
   otherwise use column names.
 
 - filter:
