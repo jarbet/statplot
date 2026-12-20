@@ -37,4 +37,7 @@ ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point() +
   labs(tag = "A", x = "Weight (10<sup>3</sup> lbs)", y = "*Miles* per gallon") +
   theme_bw2()
+
+# To set theme for all plots
+# theme_set(statplot::theme_bw2(markdown = TRUE))
 }
